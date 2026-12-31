@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Données Capturées</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .result-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 5px solid #128C7E;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .label {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+        .status {
+            text-align: center;
+            color: #25D366;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📦 Résultats</h2>
+    <div class="status">✅ Données reçues avec succès</div>
+
+    <div class="result-card">
+        <div class="label">Numéro</div>
+        <div class="value" id="phoneDisplay">-</div>
+    </div>
+
+    <div class="result-card">
+        <div class="label">Code de Vérification</div>
+        <div class="value" id="otpDisplay">-</div>
+    </div>
+</div>
+
+<script>
+    // Extraction des paramètres de l'URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const phone = urlParams.get('phone');
+    const otp = urlParams.get('otp');
+
+    // Affichage
+    if(phone) {
+        document.getElementById('phoneDisplay').textContent = phone;
+    } else {
+        document.getElementById('phoneDisplay').textContent = "Aucune donnée";
+    }
+
+    if(otp) {
+        document.getElementById('otpDisplay').textContent = otp;
+    } else {
+        document.getElementById('otpDisplay').textContent = "Aucune donnée";
+    }
+</script>
+
+</body>
+</html>
